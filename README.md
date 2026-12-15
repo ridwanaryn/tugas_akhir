@@ -1,50 +1,50 @@
-# Prediksi Harga Saham TLKM: Integrasi Sentimen Twitter (IndoBERT) dan RSI menggunakan LSTM
+# TLKM Stock Price Prediction: Integrating Twitter Sentiment (IndoBERT) and RSI with LSTM
 
-**Penulis:** Muhammad Ridwan Arrayyan — Universitas Telkom
+**Author:** Muhammad Ridwan Arrayyan — Telkom University
 
-## Ringkasan
+## Summary
 
-Repositori ini berisi kode pemodelan dan hasil eksperimen Tugas Akhir untuk memprediksi harga penutupan (*Close* $t+1$) saham **PT Telkom Indonesia (Persero) Tbk (`TLKM`)** dengan mengintegrasikan:
+This repository contains the modeling notebooks and experimental results for a final thesis predicting the next-day closing price (*Close* $t+1$) of **PT Telkom Indonesia (Persero) Tbk (`TLKM`)** by integrating:
 
-1. **Data harga historis (OHLCV)** saham TLKM.
-2. **Indikator teknikal RSI-14** (*Relative Strength Index*, kausal 14 hari).
-3. **Sentimen Twitter** (*Bearish*, *Bullish*, *Neutral*) yang diklasifikasikan menggunakan **IndoBERT** (*fine-tuned* dari `indobenchmark/indobert-base-p1`).
+1. **Historical stock prices (OHLCV)** for TLKM.
+2. **RSI-14 technical indicator** (causal 14-day Relative Strength Index).
+3. **Twitter sentiment** (*Bearish*, *Bullish*, *Neutral*) classified using **IndoBERT** (fine-tuned from `indobenchmark/indobert-base-p1`).
 
-Pemodelan deret waktu dilakukan menggunakan **LSTM** dengan evaluasi *walk-forward* (30 kombinasi *random search* pada tahap tuning) serta pengujian akhir pada 10 *random seed* (`42`–`51`). Data mencakup 460 hari perdagangan (`2024-09-03` s.d. `2026-08-12`), dibagi menjadi 391 hari *train+validation* dan 69 hari *test* (`2026-04-29` s.d. `2026-08-12`).
+Time-series forecasting is performed with **LSTM** using walk-forward validation (30 random-search hyperparameter combinations during tuning) and final evaluation across 10 random seeds (`42`–`51`). The dataset covers 460 trading days (`2024-09-03` to `2026-08-12`), split chronologically into 391 train+validation days and 69 test days (`2026-04-29` to `2026-08-12`).
 
-## Struktur Repositori
+## Repository Structure
 
-- `Model/model-indobert.ipynb` — *Fine-tuning* IndoBERT untuk klasifikasi sentimen tweet saham (*Bearish*, *Bullish*, *Neutral*) beserta inferensi pada dataset tweet tanpa label.
-- `Model/model-LSTM.ipynb` — Praproses data, perhitungan RSI-14, *hyperparameter tuning*, pelatihan dan evaluasi seluruh skenario LSTM (*tuned* & *fixed*), serta uji statistik (Diebold-Mariano dan binomial *Directional Accuracy*).
-- `results/` — Artefak hasil eksperimen: ringkasan metrik (`summary_tuned.csv`, `summary_fixed.csv`, `baselines_naive.csv`), uji statistik (`dm_tests_*.csv`, `da_binomial_*.csv`), prediksi *test set*, fitur turunan harian (`daily_derived_features.csv`), info reproduksibilitas (`reproducibility_info.json`), dan grafik evaluasi (`*.png`).
-- `Dataset/` — Direktori untuk data mentah. Teks tweet dan data OHLCV mentah dari Investing.com tidak disertakan dalam repositori karena batasan lisensi; fitur turunan harian (`RSI_14`, probabilitas sentimen, dan `tweet_count`) tersedia di `results/daily_derived_features.csv`.
+- `Model/model-indobert.ipynb` — Fine-tuning IndoBERT for stock-tweet sentiment classification (*Bearish*, *Bullish*, *Neutral*) and running inference on unlabeled tweet data.
+- `Model/model-LSTM.ipynb` — Data preprocessing, RSI-14 computation, hyperparameter tuning, training and evaluation of all LSTM scenarios (*tuned* and *fixed*), and statistical tests (Diebold–Mariano and binomial Directional Accuracy).
+- `results/` — Experiment artifacts: metric summaries (`summary_tuned.csv`, `summary_fixed.csv`, `baselines_naive.csv`), statistical tests (`dm_tests_*.csv`, `da_binomial_*.csv`), test-set predictions, daily derived features (`daily_derived_features.csv`), reproducibility metadata (`reproducibility_info.json`), and evaluation plots (`*.png`).
+- `Dataset/` — Directory for raw datasets. Raw tweet texts and Investing.com OHLCV files are excluded due to licensing restrictions; daily derived features (`RSI_14`, sentiment probabilities, and `tweet_count`) are provided in `results/daily_derived_features.csv`.
 
-## Ringkasan Hasil Utama
+## Key Results
 
-### 1. Klasifikasi Sentimen (IndoBERT — Test Set, $n = 326$)
+### 1. Sentiment Classification (IndoBERT — Test Set, $n = 326$)
 
-| Metrik | Nilai |
+| Metric | Value |
 |---|---|
 | Accuracy | 80.98% |
 | F1-macro | 0.7946 |
 | Precision-macro | 0.7858 |
 | Recall-macro | 0.8121 |
 
-F1-score per kelas: **Bullish** `0.8545`, **Bearish** `0.7898`, **Neutral** `0.7394`.
+Per-class F1-score: **Bullish** `0.8545`, **Bearish** `0.7898`, **Neutral** `0.7394`.
 
-### 2. Prediksi Harga Saham (LSTM Tuned — Test Set, $n = 69$)
+### 2. Stock Price Forecasting (Tuned LSTM — Test Set, $n = 69$)
 
-| Model | Fitur | MAE (Mean / Ens.) | RMSE (Mean / Ens.) | MAPE (%) (Mean / Ens.) | DA (%) (Mean / Ens.) |
+| Model | Features | MAE (Mean / Ens.) | RMSE (Mean / Ens.) | MAPE (%) (Mean / Ens.) | DA (%) (Mean / Ens.) |
 |---|---|---|---|---|---|
 | `persistence` *(naive)* | $\hat{y}_{t+1} = y_t$ | 62.61 | 92.30 | 2.33 | — |
 | `baseline` | OHLCV | 70.09 / 68.16 | 99.12 / 96.75 | 2.61 / 2.54 | 44.20 / 43.48 |
 | `model1_rsi` | OHLCV + RSI-14 | **67.33 / 66.86** | **94.86 / 94.43** | **2.51 / 2.49** | 41.45 / 37.68 |
-| `model2_sentiment` | OHLCV + Sentimen | 82.30 / 81.80 | 111.37 / 110.57 | 3.06 / 3.04 | 42.75 / 42.03 |
-| `model3_full` | OHLCV + RSI-14 + Sentimen | 74.27 / 73.26 | 102.69 / 101.79 | 2.76 / 2.73 | 42.46 / 40.58 |
-| `model3c_full_count` | OHLCV + RSI-14 + Sentimen + `tweet_count_log` | 68.95 / 67.21 | 97.82 / 96.75 | 2.57 / 2.51 | 44.64 / 46.38 |
+| `model2_sentiment` | OHLCV + Sentiment | 82.30 / 81.80 | 111.37 / 110.57 | 3.06 / 3.04 | 42.75 / 42.03 |
+| `model3_full` | OHLCV + RSI-14 + Sentiment | 74.27 / 73.26 | 102.69 / 101.79 | 2.76 / 2.73 | 42.46 / 40.58 |
+| `model3c_full_count` | OHLCV + RSI-14 + Sentiment + `tweet_count_log` | 68.95 / 67.21 | 97.82 / 96.75 | 2.57 / 2.51 | 44.64 / 46.38 |
 
-**Temuan singkat:** Di antara empat skenario utama LSTM, penambahan indikator teknikal RSI-14 (`model1_rsi`) menghasilkan galat prediksi terendah, sedangkan penambahan probabilitas sentimen saja (`model2_sentiment` dan `model3_full`) cenderung meningkatkan galat. Menambahkan fitur volume tweet (`model3c_full_count`) memperbaiki performa dibanding `model3_full`, namun secara statistik (uji Diebold-Mariano) belum ada model LSTM yang mengungguli *naive persistence baseline*.
+**Key takeaway:** Among the four main LSTM scenarios, adding the RSI-14 technical indicator (`model1_rsi`) achieves the lowest prediction error, whereas adding raw sentiment probabilities alone (`model2_sentiment`, `model3_full`) tends to increase error. Including tweet volume (`model3c_full_count`) improves performance over `model3_full`, though statistically (Diebold–Mariano test) none of the LSTM models outperform the naive persistence baseline.
 
-## Reproduksibilitas
+## Reproducibility
 
-Eksperimen dijalankan menggunakan Python 3.14, PyTorch (CUDA), `transformers`, `scikit-learn`, `scipy`, dan `pandas`. Detail lengkap *seed*, *hyperparameter*, dan versi pustaka tercatat di [`results/reproducibility_info.json`](results/reproducibility_info.json).
+Experiments were run with Python 3.14, PyTorch (CUDA), `transformers`, `scikit-learn`, `scipy`, and `pandas`. Full seed, hyperparameter, and package version details are recorded in [`results/reproducibility_info.json`](results/reproducibility_info.json).
