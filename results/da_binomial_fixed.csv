@@ -1,0 +1,10 @@
+model,n,correct_ensemble,DA_ensemble_%,p_binom_ensemble,DA_seed_mean_%,DA_seed_sd_%
+baseline,69,29,42.029,0.2284,41.3043,1.708
+model1_rsi,69,27,39.1304,0.0912,41.8841,1.7351
+model2_sentiment,69,28,40.5797,0.148,41.4493,1.2221
+model3_full,69,28,40.5797,0.148,42.4638,1.1931
+model2c_sent_count,69,31,44.9275,0.4704,43.913,2.821
+model3c_full_count,69,32,46.3768,0.6305,44.6377,1.4968
+model3_placebo,69,30,43.4783,0.3356,45.6522,2.754
+rw_drift,69,32,46.3768,0.6305,,
+ar1_diff,69,28,40.5797,0.148,,

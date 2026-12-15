@@ -1,0 +1,114 @@
+{
+  "run_mode": "full",
+  "seed_base": 42,
+  "tune_seeds": [
+    1042,
+    1043,
+    1044
+  ],
+  "final_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "n_random_search": 30,
+  "fold_stride_for_tuning": 1,
+  "epochs_max": 100,
+  "es_patience": 10,
+  "hparam_grid": {
+    "n_layers": [
+      1,
+      2
+    ],
+    "units": [
+      32,
+      64,
+      128
+    ],
+    "dropout": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "learning_rate": [
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "batch_size": [
+      16,
+      32,
+      64
+    ],
+    "window": [
+      30,
+      60
+    ]
+  },
+  "best_hparams_per_scenario": {
+    "baseline": {
+      "n_layers": 2,
+      "units": 128,
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "window": 60
+    },
+    "model1_rsi": {
+      "n_layers": 2,
+      "units": 128,
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "window": 60
+    },
+    "model2_sentiment": {
+      "n_layers": 1,
+      "units": 128,
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "window": 60
+    },
+    "model3_full": {
+      "n_layers": 1,
+      "units": 64,
+      "dropout": 0.1,
+      "learning_rate": 0.001,
+      "batch_size": 16,
+      "window": 30
+    }
+  },
+  "fixed_hparams": {
+    "n_layers": 1,
+    "units": 64,
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "batch_size": 16,
+    "window": 30
+  },
+  "n_rows_total": 460,
+  "n_train_val": 391,
+  "n_test": 69,
+  "test_range": [
+    "2026-04-29",
+    "2026-08-12"
+  ],
+  "dividend_adjustments": {},
+  "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "device": "cuda",
+  "sklearn": "1.9.1",
+  "scipy": "1.18.1"
+}
