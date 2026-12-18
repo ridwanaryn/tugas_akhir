@@ -17,7 +17,9 @@ Time-series forecasting is performed with **LSTM** using walk-forward validation
 - `Model/model-indobert.ipynb` — Fine-tuning IndoBERT for stock-tweet sentiment classification (*Bearish*, *Bullish*, *Neutral*) and running inference on unlabeled tweet data.
 - `Model/model-LSTM.ipynb` — Data preprocessing, RSI-14 computation, hyperparameter tuning, training and evaluation of all LSTM scenarios (*tuned* and *fixed*), and statistical tests (Diebold–Mariano and binomial Directional Accuracy).
 - `results/` — Experiment artifacts: metric summaries (`summary_tuned.csv`, `summary_fixed.csv`, `baselines_naive.csv`), statistical tests (`dm_tests_*.csv`, `da_binomial_*.csv`), test-set predictions, daily derived features (`daily_derived_features.csv`), reproducibility metadata (`reproducibility_info.json`), and evaluation plots (`*.png`).
-- `Dataset/` — Directory for raw datasets. Raw tweet texts and Investing.com OHLCV files are excluded due to licensing restrictions; daily derived features (`RSI_14`, sentiment probabilities, and `tweet_count`) are provided in `results/daily_derived_features.csv`.
+- `saham_2tahun.csv` — Historical daily OHLCV stock price data for TLKM from Investing.com (475 trading days, `2024-08-14` to `2026-08-13`), used as input in `Model/model-LSTM.ipynb`.
+- `predicted_sentiment_data_2tahun.xlsx` — Twitter dataset with IndoBERT-predicted sentiment probabilities and labels (1,166 tweets, `2024-08-14` to `2026-08-13`; `bearish`, `bullish`, `neutral`, `predicted_sentiment`, `prediction_confidence`), used as input in `Model/model-LSTM.ipynb`.
+- `Dataset/` — Placeholder directory for additional raw datasets (daily derived features `RSI_14`, aggregated sentiment probabilities, and `tweet_count` are also exported in `results/daily_derived_features.csv`).
 
 ## Key Results
 
